@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bot Discord - Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #0f0f1a;
+      color: white;
+      overflow-x: hidden;
+    }
+    #particles-js {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      top: 0;
+      left: 0;
+    }
+    header {
+      text-align: center;
+      padding: 50px 20px;
+    }
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      color: #ffcc00;
+    }
+    p {
+      font-size: 1.2rem;
+    }
+    .buttons {
+      margin-top: 20px;
+    }
+    .btn {
+      display: inline-block;
+      margin: 10px;
+      padding: 15px 30px;
+      border-radius: 30px;
+      background: linear-gradient(45deg, #ff0077, #ffcc00);
+      color: white;
+      font-weight: bold;
+      text-decoration: none;
+      transition: transform 0.3s;
+    }
+    .btn:hover {
+      transform: scale(1.1);
+    }
+    .dashboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 50px;
+    }
+    .card {
+      background: #1c1c2e;
+      padding: 20px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(255,255,255,0.1);
+    }
+    .card h2 {
+      color: #ffcc00;
+      font-size: 2rem;
+    }
+    canvas {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div id="particles-js"></div>
+  <header>
+    <h1>🤖 Golden Bot Dashboard</h1>
+    <p>Monitorea el estado y estadísticas de tu bot de Discord</p>
+    <div class="buttons">
+      <a class="btn" href="https://discord.com/oauth2/authorize?client_id=1407129661137489920&scope=bot+applications.commands&permissions=8" target="_blank">Invitar Bot</a>
+      <a class="btn" href="https://discord.gg/ZqxTQJ2Z" target="_blank">Servidor Soporte</a>
+    </div>
+  </header>
+
+  <section class="dashboard">
+    <div class="card">
+      <h2>🌐 Servidores</h2>
+      <p id="servers">123</p>
+    </div>
+    <div class="card">
+      <h2>👥 Usuarios</h2>
+      <p id="users">4567</p>
+    </div>
+    <div class="card">
+      <h2>🎵 Canciones</h2>
+      <p id="songs">890</p>
+    </div>
+    <div class="card">
+      <h2>🎫 Tickets</h2>
+      <p id="tickets">42</p>
+    </div>
+    <div class="card">
+      <h2>📊 Actividad</h2>
+      <canvas id="activityChart"></canvas>
+    </div>
+  </section>
+
+  <script>
+    particlesJS("particles-js", {
+      particles: {
+        number: { value: 80 },
+        size: { value: 3 },
+        move: { speed: 2 },
+        line_linked: { enable: true, color: "#ffffff" },
+        color: { value: "#ffcc00" }
+      }
+    });
+
+    const ctx = document.getElementById('activityChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'],
+        datasets: [{
+          label: 'Comandos usados',
+          data: [12, 19, 3, 5, 2, 3, 9],
+          borderColor: '#ffcc00',
+          backgroundColor: 'rgba(255,204,0,0.2)',
+          fill: true,
+          tension: 0.3
+        }]
+      },
+      options: {
+        responsive: true,
+        scales: {
+          y: { beginAtZero: true }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
